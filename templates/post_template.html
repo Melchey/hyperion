@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - HyperLogik</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="branding">
+                <h1><a href="/" style="text-decoration:none; color:inherit;">HyperLogik</a></h1>
+                <div>> WAKE_UP_CALL...</div>
+            </div>
+            <nav>
+                <a href="../index.html">HOME</a>
+                <a href="../articles.html">ARTICLES</a>
+                <a href="../about.html">ABOUT</a>
+                <a href="../projects.html">PROJECTS</a>
+            </nav>
+        </header>
+
+        <main>
+            <article>
+                <div class="card-meta">
+                    <span>DATE: {{ date }}</span>
+                    {% if id %}<span>ID: {{ id }}</span>{% endif %}
+                </div>
+                <h2>{{ title }}</h2>
+                
+                <div class="post-content">
+                    {{ content | safe }}
+                </div>
+
+                {% if tags %}
+                <div class="tags" style="margin-top: 2rem;">
+                    {% for tag in tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </article>
+        </main>
+
+        <footer>
+            <p>NO RIGHTS RESERVED. COPYLEFT 2025.<br>
+            <span style="font-size: 0.8em">THERE IS NO SPOON.</span></p>
+        </footer>
+    </div>
+</body>
+</html>
